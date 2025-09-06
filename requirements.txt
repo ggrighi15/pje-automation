@@ -1,0 +1,16 @@
+requests>=2.31.0
+sqlite3
+concurrent.futures
+dataclasses
+hashlib
+base64
+csv
+json
+logging
+argparse
+datetime
+typing
+os
+sys
+time
+

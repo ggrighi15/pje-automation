@@ -1,0 +1,74 @@
+{
+  "datajud_base_url": "https://api-publica.datajud.cnj.jus.br",
+  "datajud_auth": {
+    "username": "seu_usuario_datajud",
+    "password": "sua_senha_datajud"
+  },
+  "tribunais": {
+    "tjrs": "api_publica_tjrs",
+    "tjsp": "api_publica_tjsp",
+    "tjrj": "api_publica_tjrj",
+    "tjmg": "api_publica_tjmg",
+    "tjpr": "api_publica_tjpr",
+    "tjsc": "api_publica_tjsc",
+    "trf1": "api_publica_trf1",
+    "trf2": "api_publica_trf2",
+    "trf3": "api_publica_trf3",
+    "trf4": "api_publica_trf4",
+    "trf5": "api_publica_trf5",
+    "trt1": "api_publica_trt1",
+    "trt2": "api_publica_trt2",
+    "trt3": "api_publica_trt3",
+    "trt4": "api_publica_trt4",
+    "trt5": "api_publica_trt5",
+    "tst": "api_publica_tst",
+    "stj": "api_publica_stj",
+    "stf": "api_publica_stf"
+  },
+  "rate_limit": {
+    "requests_per_minute": 60,
+    "delay_between_requests": 1.5,
+    "max_concurrent_requests": 5
+  },
+  "retry_config": {
+    "max_retries": 3,
+    "backoff_factor": 2,
+    "retry_on_status": [429, 500, 502, 503, 504]
+  },
+  "output_formats": ["json", "csv", "sqlite", "excel"],
+  "batch_size": 100,
+  "database_path": "pje_extractions.db",
+  "log_level": "INFO",
+  "cache_config": {
+    "enable_cache": true,
+    "cache_duration_hours": 24,
+    "max_cache_size_mb": 100
+  },
+  "dje_config": {
+    "tribunais_dje": {
+      "tjrs": "https://www.tjrs.jus.br/site/diario-da-justica/",
+      "tjsp": "https://www.tjsp.jus.br/DiarioJustica/",
+      "trf4": "https://www2.trf4.jus.br/trf4/processos/diario/"
+    },
+    "tipos_publicacao": [
+      "Sentença",
+      "Decisão",
+      "Despacho",
+      "Acórdão",
+      "Intimação",
+      "Citação"
+    ]
+  },
+  "webhook_config": {
+    "enable_webhooks": false,
+    "webhook_url": "https://seu-sistema.com/webhook/pje",
+    "webhook_events": ["processo_encontrado", "erro_extracao", "lote_concluido"]
+  },
+  "github_integration": {
+    "enable_git_backup": true,
+    "repository": "ggrighi15/pje-extractions",
+    "auto_commit": true,
+    "commit_frequency": "daily"
+  }
+}
+
